@@ -1,3 +1,63 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Final light design system — Arsad Ansari Portfolio */
+:root {
+  --ink: #10132c;
+  --muted: #667085;
+  --purple: #7c3aed;
+  --purple-2: #a855f7;
+  --purple-deep: #6326d9;
+  --lavender: #c58bff;
+  --mint: #22d3a0;
+  --sky: #39a9ff;
+  --orange: #ffaa45;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: #ffffff;
+  color: var(--ink);
+  font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+::selection { background: #e9d5ff; color: #4c1d95; }
+
+/* Soft lavender page blobs */
+.page-blob { position: fixed; border-radius: 9999px; filter: blur(70px); pointer-events: none; z-index: 0; }
+
+/* Card hover: lift + glow, 250-400ms */
+.lift { transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease; }
+.lift:hover { transform: translateY(-5px); box-shadow: 0 24px 48px -18px rgba(124, 58, 237, .28), 0 0 25px rgba(139, 69, 255, .12); border-color: rgba(139, 69, 255, .45); }
+.lift-green:hover { box-shadow: 0 24px 48px -18px rgba(34, 211, 160, .35), 0 0 25px rgba(34, 211, 160, .18); border-color: rgba(34, 211, 160, .5); }
+
+.grad-purple { background: linear-gradient(135deg, #6326d9, #a855f7); }
+.grad-green { background: linear-gradient(135deg, #087d58, #00d49a); }
+.grad-blue { background: linear-gradient(135deg, #1458c8, #43b8ff); }
+.grad-orange { background: linear-gradient(135deg, #b65a18, #ffb34f); }
+
+.text-grad-purple { background: linear-gradient(135deg, #6326d9, #a855f7); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* Floating illustration */
+@keyframes floaty { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+.floaty { animation: floaty 4s ease-in-out infinite; }
+@keyframes floaty-slow { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+.floaty-slow { animation: floaty-slow 5s ease-in-out infinite; }
+
+/* Scroll reveal */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s ease; }
+.reveal.is-visible { opacity: 1; transform: none; }
+
+/* Green availability pulse */
+@keyframes pulse-dot { 0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, .55); } 70% { box-shadow: 0 0 0 8px rgba(34, 197, 94, 0); } 100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); } }
+.pulse-dot { animation: pulse-dot 2s infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .floaty, .floaty-slow, .pulse-dot { animation: none; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .lift, .lift:hover { transform: none; }
+}

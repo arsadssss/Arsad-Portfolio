@@ -1,49 +1,30 @@
 import React from 'react';
-import cs from "../cs.module.css";
-import project1 from "../images/Projects/dashboard.png";
-import project2 from "../images/Projects/BoldData.png";
-import project3 from "../images/Projects/BlissLanding.png";
-import project4 from "../images/Projects/weblaunch.jpg";
-import project5 from "../images/Projects/candy.png";
-import project6 from "../images/Projects/travelAgency.jpg";
+import project1 from '../images/Projects/dashboard.png';
+import project2 from '../images/Projects/BoldData.png';
+import project3 from '../images/Projects/BlissLanding.png';
+import project4 from '../images/Projects/weblaunch.jpg';
+import project5 from '../images/Projects/candy.png';
+import project6 from '../images/Projects/travelAgency.jpg';
 
-export default function Landing() {
-  return (
-    <div className='w-full h-auto flex justify-center items-center flex-wrap flex-col'>
-            <div className='w-full h-auto flex justify-center items-center flex-row flex-wrap gap-8'>
-            <div className={`${cs.projectscard} transition-all duration-500 ${cs.projectImg} flex justify-center items-center flex-col gap-2`}>
-                <a href="https://campurl.com/infor/public/index.html" target='_blank'><img src={project1} className={`w-[200px] h-[210px] border-[1px] p-1 border-blue-200 rounded-md`} alt="Infor" /></a>
-                <h3 className='font-bold text-lg text-gray-900 text-left w-full'>Infor</h3>
-                  <p className='text-sm text-gray-400 text-[14px] text-left w-full'>Landing Page</p>
-                </div>
-                <div className={`${cs.projectscard} transition-all duration-500 ${cs.projectImg} flex justify-center items-center flex-col gap-2`}>
-                <a href="https://campurl.com/2024/Oct/BoldData/DataBase/en/database/company-ownership-structure-data/index.html" target='_blank'><img src={project2} className={`w-[200px] h-[210px] border-[1px] p-1 border-blue-200 rounded-md`} alt="Bold data" /></a>
-                <h3 className='font-bold text-lg text-gray-900 text-left w-full'>Bold Data</h3>
-                  <p className='text-sm text-gray-400 text-[14px] text-left w-full'>Landing Page</p>
-                </div>
-                <div className={`${cs.projectscard} transition-all duration-500 ${cs.projectImg} flex justify-center items-center flex-col gap-2`}>
-                <a href="https://campurl.com/BlissDivorce/index-nfl-AffiliateProgram.html" target='_blank'><img src={project3} className={`w-[200px] h-[210px] border-[1px] p-1 border-blue-200 rounded-md`} alt="Projecs" /></a>
-                <h3 className='font-bold text-lg text-gray-900 text-left w-full'>BlissDivorce</h3>
-                  <p className='text-sm text-gray-400 text-[14px] text-left w-full'>Landing Page</p>
-                </div>
-            </div>
-            <div className='w-full h-auto flex justify-center items-center flex-row flex-wrap gap-8 mt-8'>
-            <div className={`${cs.projectscard} transition-all duration-500 ${cs.projectImg} flex justify-center items-center flex-col gap-2`}>
-                <a href="https://arsadssss.github.io/Website-Launch/" target='_blank'><img src={project4} className={`w-[200px] h-[210px] border-[1px] p-1 border-blue-200 rounded-md`} alt="Website Launch" /></a>
-                <h3 className='font-bold text-lg text-gray-900 text-left w-full'>Website Launch</h3>
-                  <p className='text-sm text-gray-400 text-[14px] text-left w-full'>Landing Page</p>
-                </div>
-                <div className={`${cs.projectscard} transition-all duration-500 ${cs.projectImg} flex justify-center items-center flex-col gap-2`}>
-                <a href="https://arsadssss.github.io/Candy/" target='_blank'><img src={project5} className={`w-[200px] h-[210px] border-[1px] p-1 border-blue-200 rounded-md`} alt="Candy" /></a>
-                <h3 className='font-bold text-lg text-gray-900 text-left w-full'>Candy</h3>
-                  <p className='text-sm text-gray-400 text-[14px] text-left w-full'>Landing Page</p>
-                </div>
-                <div className={`${cs.projectscard} transition-all duration-500 ${cs.projectImg} flex justify-center items-center flex-col gap-2`}>
-                <a href="https://arsadssss.github.io/Travel-Agency/" target='_blank'><img src={project6} className={`w-[200px] h-[210px] border-[1px] p-1 border-blue-200 rounded-md`} alt="Projecs" /></a>
-                <h3 className='font-bold text-lg text-gray-900 text-left w-full'>Travel Agency</h3>
-                  <p className='text-sm text-gray-400 text-[14px] text-left w-full'>Landing Page</p>
-                </div>
-            </div>
-        </div>
-  )
-}
+const items = [
+  { img: project1, alt: 'Infor', title: 'Infor', link: 'https://campurl.com/infor/public/index.html' },
+  { img: project2, alt: 'Bold data', title: 'Bold Data', link: 'https://campurl.com/2024/Oct/BoldData/DataBase/en/database/company-ownership-structure-data/index.html' },
+  { img: project3, alt: 'BlissDivorce', title: 'BlissDivorce', link: 'https://campurl.com/BlissDivorce/index-nfl-AffiliateProgram.html' },
+  { img: project4, alt: 'Website Launch', title: 'Website Launch', link: 'https://arsadssss.github.io/Website-Launch/' },
+  { img: project5, alt: 'Candy', title: 'Candy', link: 'https://arsadssss.github.io/Candy/' },
+  { img: project6, alt: 'Travel Agency', title: 'Travel Agency', link: 'https://arsadssss.github.io/Travel-Agency/' },
+];
+
+const Landing = () => (
+  <div className="flex flex-wrap justify-center gap-6">
+    {items.map((it) => (
+      <div key={it.title} className="lift bg-white rounded-2xl border border-purple-100 p-3 flex flex-col gap-2 w-[220px]">
+        <a href={it.link} target="_blank" rel="noreferrer"><img src={it.img} alt={it.alt} width="200" height="210" loading="lazy" className="w-full h-[210px] object-cover border border-purple-100 rounded-xl" /></a>
+        <h3 className="font-bold text-base text-[#10132C]">{it.title}</h3>
+        <p className="text-sm text-[#667085]">Landing Page</p>
+      </div>
+    ))}
+  </div>
+);
+
+export default Landing;

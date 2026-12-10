@@ -1,126 +1,96 @@
-import React from 'react'
-import cs from "./cs.module.css";
+import React from 'react';
+import Reveal from './Reveal';
 
-const About = () => {
-  return (
-    <div className={`w-full h-auto px-8 py-6 mb-8 bg-white rounded-xl ${cs.crdShadow}`}>
-        <h2 className="text-black md:text-2xl text-lg font-bold">Resume</h2>
-            <div className="h-[4px] bg-gray-300 flex justify-start w-full rounded-md mb-5">
-                <div className={`h-[3px] bg-blue-700 flex justify-center items-center rounded-md mb-5 ${cs.devider}`} ></div>                       
-            </div>
-        <div className='bg-blue-100 w-full rounded-md p-7'>
-            <h1 className='text-gray-800 font-bold md:text-xl text-md'>Profile Summary</h1>
-            <p className='md:text-md text-sm text-black'>
-               As an experienced Frontend Developer, I blend the art of design with the skill of programming to deliver immersive and engaging user experiences. My technical prowess, combined with a keen eye for aesthetics, allows me to create seamless web applications that resonate with users. Here's what I bring to the table:
-               <br />Technical Expertise:</p>
-               <ul className='list-disc pl-4 md:text-md text-sm'>
-                <li>HTML5, CSS</li>
-                <li>Bootstrap: Proficient in crafting responsive and visually appealing web interfaces.</li>
-                <li>Tailwind CSS: Skilled in using utility-first CSS frameworks for efficient styling.</li>
-                <li>JavaScript: Adept at enhancing user interactions and creating dynamic web elements.</li>
-                <li>React.js: Proficient in creating reusable and flexible components using React.js for cutting-edge web applications.</li>
-                <li>WordPress: Familiar with customizing themes and plugins for content management.</li>
-                <li>Adobe XD and Photoshop: Proficient in designing intuitive user interfaces.</li>
-               </ul>
-            
-        </div> 
-           <h2 className="text-black md:text-2xl text-xl mt-5 font-bold">Work Experience</h2>
-            <div className="h-[4px] bg-gray-300 flex justify-start w-full rounded-md mb-5">
-                <div className={`h-[3px] bg-blue-700 flex justify-center items-center rounded-md mb-5 ${cs.devider}`} ></div>                       
-            </div>
-        <div className='bg-orange-100 w-full rounded-md mt-8 p-7'>
-            <div className='w-full h-auto flex justify-start items-start flex-row gap-x-4'>
-                <div className="w-[4px] bg-gray-300 flex justify-start h-[80px] rounded-md mb-5">
-                    <div className="w-[4px] bg-blue-700 h-full flex justify-center items-center rounded-md mb-5" ></div>                       
-                </div>
-                <div>
-                    <h1 className='text-black md:text-xl text-lg font-bold'>Web Designer and Front-End Developer</h1>
-                    <p className='text-black md:text-md text-sm'>Ayanshtech Pvt. Ltd.</p>
-                    <p className='text-black md:text-md text-sm'>May-2021 To April-2022</p>
-                </div>
-            </div>
-            <h1 className='text-black md:text-md text-sm font-bold'><sup>**</sup>Key Responsibilities<sup>**</sup></h1>
-            <ul className='list-disc pl-4 md:text-md text-sm'>
-                <li>Transforming visual designs (PSD/XD) into semantic and standards-compliant HTML code.</li>
-                <li>Managing and maintaining WordPress websites, ensuring high performance and responsiveness.</li>
-                <li>Developing and optimizing user-facing features using React.js framework.</li>
-                <li>Creating responsive HTML email templates compatible across various email clients.</li>
-                <li>Designing and implementing visually appealing and user-friendly website templates.</li>
-            </ul>
-        </div>  
-        <div className='bg-blue-100 w-full rounded-md mt-8 p-7'>
-            <div className='w-full h-auto flex justify-start items-start flex-row gap-x-4'>
-                <div className="w-[4px] bg-gray-300 flex justify-start h-[80px] rounded-md mb-5">
-                    <div className="w-[4px] bg-blue-700 h-full flex justify-center items-center rounded-md mb-5" ></div>                       
-                </div>
-                <div>
-                    <h1 className='text-black md:text-xl text-lg font-bold'>Front-End Developer</h1>
-                    <p className='text-black md:text-md text-sm'>LakeB2B - Champion Group</p>
-                    <p className='text-black md:text-md text-sm'>April-2023 To Present</p>
-                </div>
-            </div>
-            <h1 className='text-black md:text-md text-sm font-bold'><sup>**</sup>Key Responsibilities<sup>**</sup></h1>
-            <ul className='list-disc pl-4 md:text-md text-sm'>
-                <li>Converting Photoshop/Adobe XD design template into HTML Webpages</li>
-                <li>Designing and implementing email campaign templates and converting into HTML template, generating links on cPanel.</li>
-                <li>Managing and pushing custome webpage on WordPress websites, ensuring high performance.</li>
-                <li>Developing and optimizing user-facing features using React.js framework.</li>
-                <li>Creating responsive HTML email templates compatible across various email clients.</li>
-            </ul>
-        </div>  
-        <h2 className="text-black md:text-xl text-lg mt-6 font-bold">Education</h2>
-        <div className="h-1 bg-gray-300 flex justify-start w-full rounded-md mb-5">
-            <div className={`h-[3px] bg-blue-700 flex justify-center items-center rounded-md mb-5 ${cs.devider}`} ></div>                       
+const roles = [
+  { dot: 'bg-[#22D3A0]', title: 'Founder — Rehanza', sub: 'D2C / E-commerce Brand', desc: 'Building and operating an e-commerce brand focused on online retail and product development — steel bottles, hand juicers and makhana on Amazon, Flipkart, Meesho and rehanza.in.' },
+  { dot: 'bg-[#A855F7]', title: 'Founder — Doctoolkit', sub: 'AI Content Platform', desc: 'Building an AI-focused content platform that makes artificial intelligence easier to understand — tutorials, technology news and WordPress publishing.' },
+  { dot: 'bg-[#39A9FF]', title: 'Software Engineer', sub: 'Ex – MNC, 4 Years', desc: 'Four years of professional software experience, including front-end development at LakeB2B (Champion Group) from April 2023 and web design at Ayanshtech Pvt. Ltd. from May 2021 to April 2022.' },
+];
+
+const capabilities = [
+  { id: 'ecommerce', color: 'from-[#FFF7ED] to-white border-orange-100', title: 'E-Commerce', lines: ['Amazon · Flipkart · Meesho · Shopify', 'Branding · Catalog · Operations'], points: ['Marketplace selling and product research', 'Product listings, branding and catalog', 'Order operations, shipping & fulfilment', 'Return / RTO workflows'] },
+  { id: 'webdev', color: 'from-[#F5F3FF] to-white border-purple-100', title: 'Web Development', lines: ['WordPress · Shopify', 'Custom Sites · Performance'], points: ['WordPress websites and WooCommerce', 'Shopify stores and custom development', 'Frontend development and optimisation', 'HTML email templates and landing pages'] },
+  { id: 'saas', color: 'from-[#ECFDF5] to-white border-emerald-100', title: 'SaaS / CRM Projects', lines: ['Seller Suite · Order & Inventory', 'Automation · Workflow Tools'], points: ['Rehanza Seller Suite — internal tooling', 'CRM workflows and order management', 'Inventory management and automation', 'Business data integrations'] },
+  { id: 'mobile', color: 'from-[#EFF6FF] to-white border-sky-100', title: 'Mobile & PWA', lines: ['Android Apps · PWA (Android / iOS)', 'Google Sheets Integration'], points: ['Android app development', 'PWA development for Android and iOS', 'Inventory management apps', 'App backend and Google Sheets workflows'] },
+];
+
+const About = () => (
+  <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
+    {/* Experience & Roles */}
+    <section id="experience" className="pt-16 sm:pt-20 scroll-mt-24">
+      <Reveal>
+        <p className="text-sm font-semibold tracking-widest text-[#7C3AED] uppercase">Experience &amp; Roles</p>
+        <h2 className="text-2xl sm:text-3xl font-bold text-[#10132C] mt-2">What I do, and where I have done it</h2>
+      </Reveal>
+      <div className="mt-8 relative">
+        <div className="hidden md:block absolute top-[7px] left-0 right-0 h-0.5 bg-purple-100" aria-hidden="true" />
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {roles.map((r) => (
+            <Reveal key={r.title}>
+              <div className="lift relative bg-white rounded-[24px] border border-purple-100 shadow-[0_16px_40px_-24px_rgba(124,58,237,0.3)] p-6 h-full">
+                <span className={`relative z-10 w-3.5 h-3.5 rounded-full ${r.dot} ring-4 ring-white inline-block`} />
+                <h3 className="font-bold text-lg text-[#10132C] mt-3">{r.title}</h3>
+                <p className="text-[#7C3AED] font-semibold text-sm mt-0.5">{r.sub}</p>
+                <p className="text-[#667085] text-sm leading-relaxed mt-2">{r.desc}</p>
+              </div>
+            </Reveal>
+          ))}
         </div>
-        <div className='w-full h-auto mt-8 flex justify-center items-start flex-wrap gap-8'>
-            <div className={`md:w-[30%] w-full h-auto p-8 rounded-md bg-orange-200 hover:bg-blue-600 text-sm text-black hover:text-white transition-all duration-500 ${cs.crd}`}>
-                <div className={`${cs.cardbody}`}>
-                    <div className='w-full h-auto flex justify-start items-center bg-white rounded-full '>
-                       <div className={`w-[40px] h-[40px] p-2 flex justify-center flex-col fill-white hover:fill-black rounded-3xl items-center bg-blue-500`}>
-                            
-                            <svg xmlns="http://www.w3.org/2000/svg" className='w-4' viewBox="0 0 448 512">
-                            <path d="M384 48c8.8 0 16 7.2 16 16V448c0 8.8-7.2 16-16 16H96c-8.8 0-16-7.2-16-16V64c0-8.8 7.2-16 16-16H384zM96 0C60.7 0 32 28.7 32 64V448c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V64c0-35.3-28.7-64-64-64H96zM240 256a64 64 0 1 0 0-128 64 64 0 1 0 0 128zm-32 32c-44.2 0-80 35.8-80 80c0 8.8 7.2 16 16 16H336c8.8 0 16-7.2 16-16c0-44.2-35.8-80-80-80H208zM512 80c0-8.8-7.2-16-16-16s-16 7.2-16 16v64c0 8.8 7.2 16 16 16s16-7.2 16-16V80zM496 192c-8.8 0-16 7.2-16 16v64c0 8.8 7.2 16 16 16s16-7.2 16-16V208c0-8.8-7.2-16-16-16zm16 144c0-8.8-7.2-16-16-16s-16 7.2-16 16v64c0 8.8 7.2 16 16 16s16-7.2 16-16V336z"/>
-                            </svg>
-                        </div>
-                        <p className='text-center text-black font-bold ml-1 text-md'>Matric</p>
-                    </div>
-                    <h5 className={`my-3`}>2012-2014</h5>
-                    <p>R. S. R. <br />High School <br /> Bariyarpur Sitamarhi</p>
-                </div>
-            </div>
-            <div className={`md:w-[30%] w-full h-auto p-8 rounded-md bg-blue-200 hover:bg-blue-600 text-sm text-black hover:text-white transition-all duration-500 ${cs.crd}`}>
-                <div className={`${cs.cardbody}`}>
-                    <div className='w-full h-auto pr-1 flex justify-start items-center bg-white rounded-full '>
-                       <div className={`w-[40px] h-[40px] p-2 flex justify-center flex-col fill-white hover:fill-black rounded-3xl items-center bg-blue-500`}>
-                            
-                            <svg xmlns="http://www.w3.org/2000/svg" className='w-4' viewBox="0 0 448 512">
-                            <path d="M384 48c8.8 0 16 7.2 16 16V448c0 8.8-7.2 16-16 16H96c-8.8 0-16-7.2-16-16V64c0-8.8 7.2-16 16-16H384zM96 0C60.7 0 32 28.7 32 64V448c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V64c0-35.3-28.7-64-64-64H96zM240 256a64 64 0 1 0 0-128 64 64 0 1 0 0 128zm-32 32c-44.2 0-80 35.8-80 80c0 8.8 7.2 16 16 16H336c8.8 0 16-7.2 16-16c0-44.2-35.8-80-80-80H208zM512 80c0-8.8-7.2-16-16-16s-16 7.2-16 16v64c0 8.8 7.2 16 16 16s16-7.2 16-16V80zM496 192c-8.8 0-16 7.2-16 16v64c0 8.8 7.2 16 16 16s16-7.2 16-16V208c0-8.8-7.2-16-16-16zm16 144c0-8.8-7.2-16-16-16s-16 7.2-16 16v64c0 8.8 7.2 16 16 16s16-7.2 16-16V336z"/>
-                            </svg>
-                        </div>
-                        <p className='text-center text-black font-bold ml-1 text-md'>Sr. Secondary</p>
-                    </div>
-                    <h5 className={`my-3`}>2014-2016</h5>
-                    <p>DR.I.S.N.R.K.P.L.D.Kishan <br />College Bariyarpur <br /> Sitamarhi</p>
-                </div>
-            </div>
-            <div className={`md:w-[30%] w-full h-auto p-8 rounded-md bg-orange-200 hover:bg-blue-600 text-sm text-black hover:text-white transition-all duration-500 ${cs.crd}`}>
-                <div className={`${cs.cardbody}`}>
-                    <div className='w-full h-auto  pr-1 flex justify-start items-center bg-white rounded-full '>
-                       <div className={`w-[40px] h-[40px] p-2 flex justify-center flex-col fill-white hover:fill-black rounded-3xl items-center bg-blue-500`}>
-                            
-                            <svg xmlns="http://www.w3.org/2000/svg" className='w-4' viewBox="0 0 448 512">
-                            <path d="M384 48c8.8 0 16 7.2 16 16V448c0 8.8-7.2 16-16 16H96c-8.8 0-16-7.2-16-16V64c0-8.8 7.2-16 16-16H384zM96 0C60.7 0 32 28.7 32 64V448c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V64c0-35.3-28.7-64-64-64H96zM240 256a64 64 0 1 0 0-128 64 64 0 1 0 0 128zm-32 32c-44.2 0-80 35.8-80 80c0 8.8 7.2 16 16 16H336c8.8 0 16-7.2 16-16c0-44.2-35.8-80-80-80H208zM512 80c0-8.8-7.2-16-16-16s-16 7.2-16 16v64c0 8.8 7.2 16 16 16s16-7.2 16-16V80zM496 192c-8.8 0-16 7.2-16 16v64c0 8.8 7.2 16 16 16s16-7.2 16-16V208c0-8.8-7.2-16-16-16zm16 144c0-8.8-7.2-16-16-16s-16 7.2-16 16v64c0 8.8 7.2 16 16 16s16-7.2 16-16V336z"/>
-                            </svg>
-                        </div>
-                        <p className='text-center text-black font-bold ml-1 text-md'>B.Tech (CS)</p>
-                    </div>
-                    <h5 className={`my-3`}>2016-2020</h5>
-                    <p>Sanskar College of <br />Engineering and <br /> Technology.</p>
-                </div>
-            </div>
+      </div>
+      <Reveal>
+        <div className="mt-6 bg-white rounded-[24px] border border-purple-100 shadow-[0_16px_40px_-24px_rgba(124,58,237,0.3)] p-6">
+          <h3 className="font-bold text-lg text-[#10132C]">Employment timeline</h3>
+          <ul className="mt-3 space-y-2 text-sm text-[#667085] leading-relaxed">
+            <li><strong className="text-[#10132C]">Front-End Developer — LakeB2B, Champion Group</strong> · April 2023 to Present</li>
+            <li><strong className="text-[#10132C]">Web Designer &amp; Front-End Developer — Ayanshtech Pvt. Ltd.</strong> · May 2021 to April 2022</li>
+          </ul>
         </div>
-    </div>
-  )
-}
+      </Reveal>
+    </section>
+
+    {/* Capability detail cards */}
+    <section className="pt-14 sm:pt-16">
+      <Reveal>
+        <p className="text-sm font-semibold tracking-widest text-[#7C3AED] uppercase">Capabilities</p>
+        <h2 className="text-2xl sm:text-3xl font-bold text-[#10132C] mt-2">Services &amp; capabilities</h2>
+      </Reveal>
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mt-8">
+        {capabilities.map((c) => (
+          <Reveal key={c.id}>
+            <article id={c.id} className={`lift scroll-mt-28 h-full rounded-[24px] border bg-gradient-to-b ${c.color} p-6`}>
+              <h3 className="font-bold text-xl text-[#10132C]">{c.title}</h3>
+              {c.lines.map((l) => (<p key={l} className="text-sm text-[#667085] mt-0.5">{l}</p>))}
+              <ul className="mt-4 space-y-1.5 text-sm text-[#10132C] list-disc pl-5">
+                {c.points.map((p) => (<li key={p}>{p}</li>))}
+              </ul>
+            </article>
+          </Reveal>
+        ))}
+      </div>
+    </section>
+
+    {/* About */}
+    <section id="about" className="pt-16 sm:pt-20 scroll-mt-24">
+      <Reveal>
+        <div className="bg-white rounded-[28px] border border-purple-100 shadow-[0_16px_40px_-24px_rgba(124,58,237,0.3)] p-6 sm:p-10">
+          <p className="text-sm font-semibold tracking-widest text-[#7C3AED] uppercase">About Me</p>
+          <h2 className="text-2xl sm:text-3xl font-bold text-[#10132C] mt-2">Founder, developer &amp; e-commerce builder</h2>
+          <p className="text-[#667085] leading-relaxed mt-4 max-w-3xl">
+            I&rsquo;m Arsad Ansari, a founder and technology-focused entrepreneur with a background in Computer Science
+            and software engineering. My work combines software development, e-commerce operations, digital product
+            building and business automation. I enjoy turning ideas into practical digital products — from websites and
+            online stores to CRM systems, PWAs and Android applications. Through Rehanza and Doctoolkit, I continue
+            to build and operate products that solve real-world problems.
+          </p>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-8">
+            <div className="rounded-2xl bg-purple-50 p-4"><p className="font-bold text-[#10132C]">B.Tech (CS)</p><p className="text-sm text-[#667085] mt-1">2016–2020 · Sanskar College of Engineering and Technology</p></div>
+            <div className="rounded-2xl bg-purple-50 p-4"><p className="font-bold text-[#10132C]">Sr. Secondary</p><p className="text-sm text-[#667085] mt-1">2014–2016 · DR.I.S.N.R.K.P.L.D. Kishan College, Bariyarpur, Sitamarhi</p></div>
+            <div className="rounded-2xl bg-purple-50 p-4"><p className="font-bold text-[#10132C]">Matric</p><p className="text-sm text-[#667085] mt-1">2012–2014 · R. S. R. High School, Bariyarpur, Sitamarhi</p></div>
+          </div>
+        </div>
+      </Reveal>
+    </section>
+  </div>
+);
 
 export default About;

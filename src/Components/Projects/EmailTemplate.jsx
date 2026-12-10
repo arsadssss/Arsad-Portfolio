@@ -1,69 +1,36 @@
 import React from 'react';
-import cs from "../cs.module.css";
-import project1 from "../images/Projects/BoomTherapy.png";
-import project2 from "../images/Projects/LKN.png";
-import project3 from "../images/Projects/Radiology.png";
-import project4 from "../images/Projects/tonya.png";
-import project5 from "../images/Projects/Michigan.png";
-import project6 from "../images/Projects/excellence.png";
-import project7 from "../images/Projects/blissDivorce.png";
-import project8 from "../images/Projects/UPS.png";
-import project9 from "../images/Projects/virtual.png";
+import project1 from '../images/Projects/BoomTherapy.png';
+import project2 from '../images/Projects/LKN.png';
+import project3 from '../images/Projects/Radiology.png';
+import project4 from '../images/Projects/tonya.png';
+import project5 from '../images/Projects/Michigan.png';
+import project6 from '../images/Projects/excellence.png';
+import project7 from '../images/Projects/blissDivorce.png';
+import project8 from '../images/Projects/UPS.png';
+import project9 from '../images/Projects/virtual.png';
 
-export default function EmailTemplate() {
-  return (
-    <div className='w-full h-auto flex justify-center items-center flex-wrap flex-col'>
-            <div className='w-full h-auto flex justify-center items-center flex-row flex-wrap gap-8'>
-                <div className={`${cs.projectscard} transition-all duration-500 ${cs.projectImg} flex justify-center items-center flex-col gap-2`}>
-                  <a href="https://campurl.com/2024/Oct/LKN/index2.html" target='_blank'><img src={project2} className={`w-[200px] h-[210px] border-[1px] p-1 border-blue-200 rounded-md`} alt="LKN Strategies" /></a>
-                  <h3 className='font-bold text-lg text-gray-900 text-left w-full'>LKN Strategies</h3>
-                  <p className='text-sm text-gray-400 text-[14px] text-left w-full'>Email Template</p>
-                </div>
-                <div className={`${cs.projectscard} transition-all duration-500 ${cs.projectImg} flex justify-center items-center flex-col gap-2`}>
-                <a href="https://campurl.com/2024/Oct/Radiology/index.html" target='_blank'><img src={project3} className={`w-[200px] h-[210px] border-[1px] p-1 border-blue-200 rounded-md`} alt="Radiology" /></a>
-                  <h3 className='font-bold text-lg text-gray-900 text-left w-full'>Radiologys</h3>
-                  <p className='text-sm text-gray-400 text-[14px] text-left w-full'>Email Template</p>
-                </div>
-                <div className={`${cs.projectscard} transition-all duration-500 ${cs.projectImg} flex justify-center items-center flex-col gap-2`}>
-                <a href="https://campurl.com/2024/Feb/BlissDivorse/Non-Family-Law.html" target='_blank'><img src={project7} className={`w-[200px] h-[210px] p-1 border-[1px] border-blue-200 rounded-md`} alt="BlissDivorce" /></a>
-                  <h3 className='font-bold text-lg text-gray-900 text-left w-full'>BlissDivorce</h3>
-                  <p className='text-sm text-gray-400 text-[14px] text-left w-full'>Email Template</p>
-                </div>
-            </div>
-            <div className='w-full h-auto flex justify-center items-center flex-row flex-wrap gap-8 mt-8'>
-            <div className={`${cs.projectscard} transition-all duration-500 ${cs.projectImg} flex justify-center items-center flex-col gap-2`}>
-                <a href="https://campurl.com/2024/Apr/Non-pareil/tonya.html" target='_blank'><img src={project4} className={`w-[200px] h-[210px] border-[1px] p-1 border-blue-200 rounded-md`} alt="Tonya" /></a>
-                  <h3 className='font-bold text-lg text-gray-900 text-left w-full'>Tonya</h3>
-                  <p className='text-sm text-gray-400 text-[14px] text-left w-full'>Email Template</p>
-                </div>
-                <div className={`${cs.projectscard} transition-all duration-500 ${cs.projectImg} flex justify-center items-center flex-col gap-2`}>
-                <a href="https://campurl.com/2024/Mar/Michigan/index1.html" target='_blank'><img src={project5} className={`w-[200px] h-[210px] border-[1px] p-1 border-blue-200 rounded-md`} alt="Michigan" /></a>
-                  <h3 className='font-bold text-lg text-gray-900 text-left w-full'>Michgan</h3>
-                  <p className='text-sm text-gray-400 text-[14px] text-left w-full'>Email Template</p>
-                </div>
-                <div className={`${cs.projectscard} transition-all duration-500 ${cs.projectImg} flex justify-center items-center flex-col gap-2`}>
-                <a href="https://campurl.com/2024/Feb/excellence/index1.html" target='_blank'><img src={project6} className={`w-[200px] h-[210px] border-[1px] p-1 border-blue-200 rounded-md`} alt="Excellence" /></a>
-                <h3 className='font-bold text-lg text-gray-900 text-left w-full'>Excellence</h3>
-                  <p className='text-sm text-gray-400 text-[14px] text-left w-full'>Email Template</p>
-                </div>
-            </div>
-            <div className='w-full h-auto flex justify-center items-center flex-row flex-wrap gap-8 mt-8'>
-            <div className={`${cs.projectscard} transition-all duration-500 ${cs.projectImg} flex justify-center items-center flex-col gap-2`}>
-                <a href="https://campurl.com/2024/Oct/BoomTherapy/index.html" target='_blank'><img src={project1} className={`w-[200px] h-[210px] border-[1px] p-1 border-blue-200 rounded-md`} alt="Boom Therapy" /></a>
-                <h3 className='font-bold text-lg text-gray-900 text-left w-full'>Excellence</h3>
-                  <p className='text-sm text-gray-400 text-[14px] text-left w-full'>Email Template</p>
-                </div>
-                <div className={`${cs.projectscard} transition-all duration-500 ${cs.projectImg} flex justify-center items-center flex-col gap-2`}>
-                <a href="https://campurl.com/2024/Mar/UPS/EN.html" target='_blank'><img src={project8} className={`w-[200px] h-[210px] border-[1px] p-1 border-blue-200 rounded-md`} alt="UPS" /></a>
-                <h3 className='font-bold text-lg text-gray-900 text-left w-full'>Excellence</h3>
-                  <p className='text-sm text-gray-400 text-[14px] text-left w-full'>Email Template</p>
-                </div>
-                <div className={`${cs.projectscard} transition-all duration-500 ${cs.projectImg} flex justify-center items-center flex-col gap-2`}>
-                <a href="https://campurl.com/2024/Apr/virtualField/indexU1.html" target='_blank'><img src={project9} className={`w-[200px] h-[210px] border-[1px] p-1 border-blue-200 rounded-md`} alt="Virtual Field" /></a>
-                <h3 className='font-bold text-lg text-gray-900 text-left w-full'>Excellence</h3>
-                  <p className='text-sm text-gray-400 text-[14px] text-left w-full'>Email Template</p>
-                </div>
-            </div>
-        </div>
-  )
-}
+const items = [
+  { img: project2, alt: 'LKN Strategies', title: 'LKN Strategies', link: 'https://campurl.com/2024/Oct/LKN/index2.html' },
+  { img: project3, alt: 'Radiology', title: 'Radiology', link: 'https://campurl.com/2024/Oct/Radiology/index.html' },
+  { img: project7, alt: 'BlissDivorce', title: 'BlissDivorce', link: 'https://campurl.com/2024/Feb/BlissDivorse/Non-Family-Law.html' },
+  { img: project4, alt: 'Tonya', title: 'Tonya', link: 'https://campurl.com/2024/Apr/Non-pareil/tonya.html' },
+  { img: project5, alt: 'Michigan', title: 'Michigan', link: 'https://campurl.com/2024/Mar/Michigan/index1.html' },
+  { img: project6, alt: 'Excellence', title: 'Excellence', link: 'https://campurl.com/2024/Feb/excellence/index1.html' },
+  { img: project1, alt: 'Boom Therapy', title: 'Boom Therapy', link: 'https://campurl.com/2024/Oct/BoomTherapy/index.html' },
+  { img: project8, alt: 'UPS', title: 'UPS', link: 'https://campurl.com/2024/Mar/UPS/EN.html' },
+  { img: project9, alt: 'Virtual Field', title: 'Virtual Field', link: 'https://campurl.com/2024/Apr/virtualField/indexU1.html' },
+];
+
+const EmailTemplate = () => (
+  <div className="flex flex-wrap justify-center gap-6">
+    {items.map((it) => (
+      <div key={it.title} className="lift bg-white rounded-2xl border border-purple-100 p-3 flex flex-col gap-2 w-[220px]">
+        <a href={it.link} target="_blank" rel="noreferrer"><img src={it.img} alt={it.alt} width="200" height="210" loading="lazy" className="w-full h-[210px] object-cover border border-purple-100 rounded-xl" /></a>
+        <h3 className="font-bold text-base text-[#10132C]">{it.title}</h3>
+        <p className="text-sm text-[#667085]">Email Template</p>
+      </div>
+    ))}
+  </div>
+);
+
+export default EmailTemplate;

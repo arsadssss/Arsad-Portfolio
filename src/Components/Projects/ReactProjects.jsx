@@ -21,13 +21,13 @@ const items = [
   { img: project9, alt: 'Valentine', title: 'Valentine', sub: 'Javascript Project', link: 'https://arsadssss.github.io/valentine/valentineDayProposal.html' },
 ];
 
-const card = 'lift bg-white rounded-2xl border border-purple-100 p-3 flex flex-col gap-2 w-[220px]';
+const card = 'lift bg-white rounded-2xl border border-purple-100 p-3 flex flex-col gap-2 w-full';
 const ReactProjects = () => (
-  <div className="flex flex-wrap justify-center gap-6">
+  <div className="grid grid-cols-1 min-[360px]:grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4 lg:gap-6">
     {items.map((it) => (
       <div key={it.title} className={card}>
-        <a href={it.link} target="_blank" rel="noreferrer"><img src={it.img} alt={it.alt} width="200" height="210" loading="lazy" className="w-full h-[210px] object-cover border border-purple-100 rounded-xl" /></a>
-        <h3 className="font-bold text-base text-[#10132C]">{it.title}</h3>
+        <a href={it.link} target="_blank" rel="noreferrer"><img src={it.img} alt={it.alt} width="200" height="210" loading="lazy" className="w-full h-[130px] min-[360px]:h-[150px] sm:h-[210px] object-cover border border-purple-100 rounded-xl" /></a>
+        <h3 className="font-bold text-sm sm:text-base text-[#10132C]">{it.title}</h3>
         <p className="text-sm text-[#667085]">{it.sub}</p>
       </div>
     ))}

@@ -1,18 +1,21 @@
 import React from 'react';
+import wpDoctoolkit from '../images/wp-doctoolkit.jpg';
+import wpRehanza from '../images/wp-rehanza.jpg';
+import wpCozypaw from '../images/wp-cozypaw.jpg';
 
 const sites = [
-  { name: 'Doctoolkit', desc: 'AI content & learning platform on WordPress — daily researched articles, SEO and publishing systems.', link: 'https://doctoolkit.in/' },
-  { name: 'Rehanza', desc: 'D2C e-commerce brand storefront — Home & Kitchen products, listings and operations.', link: 'https://rehanza.in/' },
-  { name: 'CozyPaw', desc: 'Shopify pet store for the US market — verified products, collections and storefront.', link: 'https://usacozypaw.com/' },
+  { img: wpDoctoolkit, alt: 'Doctoolkit', name: 'Doctoolkit', desc: 'AI content & learning platform on WordPress — daily researched articles, SEO and publishing systems.', link: 'https://doctoolkit.in/' },
+  { img: wpRehanza, alt: 'Rehanza', name: 'Rehanza', desc: 'D2C e-commerce brand storefront — Home & Kitchen products, listings and operations.', link: 'https://rehanza.in/' },
+  { img: wpCozypaw, alt: 'CozyPaw', name: 'CozyPaw', desc: 'Shopify pet store for the US market — verified products, collections and storefront.', link: 'https://usacozypaw.com/' },
 ];
 
 const Wordpress = () => (
-  <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
+  <div className="grid grid-cols-1 min-[360px]:grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4 lg:gap-6">
     {sites.map((s) => (
-      <a key={s.name} href={s.link} target="_blank" rel="noreferrer" className="lift block bg-white rounded-2xl border border-purple-100 p-5">
-        <h3 className="font-bold text-lg text-[#10132C]">{s.name}</h3>
-        <p className="text-sm text-[#667085] leading-relaxed mt-2">{s.desc}</p>
-        <p className="text-sm font-semibold text-[#7C3AED] mt-3">{s.link.replace('https://', '')} ↗</p>
+      <a key={s.name} href={s.link} target="_blank" rel="noreferrer" className="lift block bg-white rounded-2xl border border-purple-100 p-3 flex flex-col gap-2 w-full">
+        <img src={s.img} alt={s.alt} width="200" height="210" loading="lazy" className="w-full h-[130px] min-[360px]:h-[150px] sm:h-[210px] object-cover border border-purple-100 rounded-xl" />
+        <h3 className="font-bold text-sm sm:text-base text-[#10132C]">{s.name}</h3>
+        <p className="text-sm text-[#667085]">WordPress Site</p>
       </a>
     ))}
   </div>

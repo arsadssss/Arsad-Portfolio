@@ -20,9 +20,9 @@ const Contact = () => {
       const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: data });
       const json = await res.json();
       if (json.success) { setStatus('Thanks! Your message has been sent — I will get back to you soon.'); form.reset(); }
-      else { setError('Sorry, the message could not be sent. Please email me directly at arsadsagir@gmail.com.'); }
+      else { setError('Sorry, the message could not be sent. Please email me directly at arsad@rehanza.in.'); }
     } catch {
-      setError('Sorry, the message could not be sent. Please email me directly at arsadsagir@gmail.com.');
+      setError('Sorry, the message could not be sent. Please email me directly at arsad@rehanza.in.');
     }
   };
 
@@ -37,7 +37,7 @@ const Contact = () => {
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-8">
               <div>
                 <ul className="space-y-3 text-sm sm:text-base">
-                  <li><a className="hover:underline" href="mailto:arsadsagir@gmail.com">✉&nbsp; arsadsagir@gmail.com</a></li>
+                  <li><a className="hover:underline" href="mailto:arsad@rehanza.in">✉&nbsp; arsad@rehanza.in</a></li>
                   <li><a className="hover:underline" href="tel:+918292718573">☎&nbsp; +91-8292718573</a></li>
                   <li><a className="hover:underline" href="https://www.linkedin.com/in/md-arsad-ansari-296682130" target="_blank" rel="noreferrer">LinkedIn — md-arsad-ansari-296682130</a></li>
                   <li><a className="hover:underline" href="https://github.com/arsadssss" target="_blank" rel="noreferrer">GitHub — arsadssss</a></li>

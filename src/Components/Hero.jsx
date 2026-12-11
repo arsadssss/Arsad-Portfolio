@@ -85,6 +85,68 @@ const capabilities = [
   ) },
 ];
 
+/* Count-up hook: animates 0 -> target with ease-out once `start` is true.
+   Respects prefers-reduced-motion (jumps straight to the final value). */
+const useCountUp = (target, start, duration = 1400) => {
+  const [value, setValue] = React.useState(0);
+  React.useEffect(() => {
+    if (!start) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { setValue(target); return; }
+    let raf;
+    const t0 = performance.now();
+    const tick = (now) => {
+      const p = Math.min((now - t0) / duration, 1);
+      const eased = 1 - Math.pow(1 - p, 3);
+      setValue(Math.round(eased * target));
+      if (p < 1) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [start, target, duration]);
+  return value;
+};
+
+/* Stats — three separate square cards, same style as the capability cards.
+   Numbers count up from 0 when the section scrolls into view. */
+const Stats = () => {
+  const ref = React.useRef(null);
+  const [inView, setInView] = React.useState(false);
+  React.useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const obs = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) { setInView(true); obs.disconnect(); }
+    }, { threshold: 0.3 });
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
+  const years = useCountUp(4, inView);
+  const projects = useCountUp(50, inView);
+  const tools = useCountUp(10, inView);
+  const stats = [
+    { value: `${years}+ Years`, label: 'Experience', icon: (
+      <svg className="w-8 h-8 sm:w-10 sm:h-10" viewBox="0 0 24 24" fill="none" stroke="#7C3AED" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2" /><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" /></svg>
+    ) },
+    { value: `${projects}+`, label: 'Projects', icon: (
+      <svg className="w-8 h-8 sm:w-10 sm:h-10" viewBox="0 0 24 24" fill="none" stroke="#7C3AED" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m12 2 10 5-10 5L2 7l10-5z" /><path d="m2 17 10 5 10-5" /><path d="m2 12 10 5 10-5" /></svg>
+    ) },
+    { value: `${tools}+`, label: 'Tools & Automations', icon: (
+      <svg className="w-8 h-8 sm:w-10 sm:h-10" viewBox="0 0 24 24" fill="#7C3AED" aria-hidden="true"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z" /></svg>
+    ) },
+  ];
+  return (
+    <div ref={ref} className="grid grid-cols-3 gap-3 sm:gap-5">
+      {stats.map((s) => (
+        <div key={s.label} className="lift flex flex-col items-center text-center gap-1.5 sm:gap-2 rounded-[20px] border border-purple-100 bg-gradient-to-b from-[#F5F3FF] to-white px-2 py-5 sm:py-6">
+          {s.icon}
+          <p className="font-extrabold text-lg sm:text-2xl leading-none text-[#10132C]">{s.value}</p>
+          <p className="text-[#667085] text-[11px] sm:text-sm leading-tight">{s.label}</p>
+        </div>
+      ))}
+    </div>
+  );
+};
+
 const Hero = () => (
   <section id="home" className="relative">
     <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 pt-6 sm:pt-10">
@@ -184,22 +246,9 @@ const Hero = () => (
         </div>
       </div>
 
-      {/* Stats bar — figures exactly as in Sir's final image */}
+      {/* Stats — figures exactly as in Sir's final image, as square cards like the capability cards */}
       <Reveal className="mt-6 lg:mt-8">
-        <div className="bg-white rounded-full border border-purple-100 shadow-[0_16px_40px_-20px_rgba(124,58,237,0.25)] px-4 sm:px-10 py-5 grid grid-cols-3 divide-x divide-purple-100">
-          <div className="flex items-center justify-center gap-3 sm:gap-4 px-2">
-            <svg className="w-8 h-8 sm:w-10 sm:h-10 shrink-0" viewBox="0 0 24 24" fill="none" stroke="#7C3AED" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2" /><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" /></svg>
-            <div><p className="font-extrabold text-lg sm:text-2xl leading-none text-[#10132C]">4+ Years</p><p className="text-[#667085] text-xs sm:text-sm mt-1">Experience</p></div>
-          </div>
-          <div className="flex items-center justify-center gap-3 sm:gap-4 px-2">
-            <svg className="w-8 h-8 sm:w-10 sm:h-10 shrink-0" viewBox="0 0 24 24" fill="none" stroke="#7C3AED" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m12 2 10 5-10 5L2 7l10-5z" /><path d="m2 17 10 5 10-5" /><path d="m2 12 10 5 10-5" /></svg>
-            <div><p className="font-extrabold text-lg sm:text-2xl leading-none text-[#10132C]">50+</p><p className="text-[#667085] text-xs sm:text-sm mt-1">Projects</p></div>
-          </div>
-          <div className="flex items-center justify-center gap-3 sm:gap-4 px-2">
-            <svg className="w-8 h-8 sm:w-10 sm:h-10 shrink-0" viewBox="0 0 24 24" fill="#7C3AED" aria-hidden="true"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z" /></svg>
-            <div><p className="font-extrabold text-lg sm:text-2xl leading-none text-[#10132C]">10+</p><p className="text-[#667085] text-xs sm:text-sm mt-1">Tools &amp; Automations</p></div>
-          </div>
-        </div>
+        <Stats />
       </Reveal>
     </div>
   </section>

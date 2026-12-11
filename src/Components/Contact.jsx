@@ -81,76 +81,56 @@ const Contact = () => {
     <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
       <section id="contact" className="pt-16 sm:pt-20 pb-16 scroll-mt-24">
         <Reveal>
-          <div className="grad-purple relative overflow-hidden rounded-[28px] px-6 sm:px-10 py-10 sm:py-12 text-white shadow-[0_24px_60px_-20px_rgba(124,58,237,0.5)]">
-            {/* Decorative background illustration — soft shapes, paper plane, chat bubbles, envelope */}
-            <svg className="pointer-events-none absolute inset-0 h-full w-full" viewBox="0 0 1200 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+          <div className="relative overflow-hidden rounded-[28px] bg-gradient-to-br from-[#E0F2FE] via-[#DBEAFE] to-[#EDE9FE] px-6 sm:px-10 py-10 sm:py-12 text-[#10132C] shadow-[0_24px_60px_-20px_rgba(59,130,246,0.45)]">
+            {/* Decorative wave vector illustration — layered soft blue/lavender waves */}
+            <svg className="pointer-events-none absolute inset-0 h-full w-full" viewBox="0 0 1200 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
               <defs>
                 <pattern id="contact-dots" width="26" height="26" patternUnits="userSpaceOnUse">
-                  <circle cx="3" cy="3" r="3" fill="#ffffff" opacity="0.16" />
+                  <circle cx="3" cy="3" r="3" fill="#2563EB" opacity="0.14" />
                 </pattern>
               </defs>
-              <circle cx="1080" cy="-70" r="240" fill="#ffffff" opacity="0.10" />
-              <circle cx="1080" cy="-70" r="160" fill="#ffffff" opacity="0.08" />
-              <circle cx="1030" cy="470" r="190" fill="#c4b5fd" opacity="0.18" />
-              <circle cx="-60" cy="520" r="200" fill="#ffffff" opacity="0.08" />
-              <circle cx="120" cy="60" r="90" fill="#ddd6fe" opacity="0.12" />
-              <rect x="880" y="300" width="260" height="150" fill="url(#contact-dots)" />
-              <rect x="30" y="330" width="210" height="130" fill="url(#contact-dots)" opacity="0.7" />
+              {/* top waves */}
+              <path d="M0 0 H1200 V70 C 980 140, 820 20, 600 80 C 380 140, 180 30, 0 95 Z" fill="#93C5FD" opacity="0.35" />
+              <path d="M0 0 H1200 V40 C 1000 105, 840 0, 620 52 C 400 104, 190 8, 0 60 Z" fill="#A78BFA" opacity="0.20" />
+              {/* bottom layered waves */}
+              <path d="M0 720 V600 C 200 530, 380 650, 600 590 C 820 530, 1010 640, 1200 575 V720 Z" fill="#93C5FD" opacity="0.38" />
+              <path d="M0 720 V645 C 220 580, 400 685, 620 632 C 840 580, 1020 675, 1200 620 V720 Z" fill="#60A5FA" opacity="0.28" />
+              <path d="M0 720 V682 C 240 628, 430 712, 650 668 C 870 624, 1040 700, 1200 658 V720 Z" fill="#A78BFA" opacity="0.22" />
+              <circle cx="1090" cy="150" r="110" fill="#ffffff" opacity="0.35" />
+              <circle cx="80" cy="470" r="90" fill="#ffffff" opacity="0.30" />
+              <rect x="920" y="210" width="240" height="140" fill="url(#contact-dots)" />
+              <rect x="40" y="180" width="200" height="120" fill="url(#contact-dots)" opacity="0.7" />
               {/* dashed flight path + paper plane */}
-              <path d="M120 430 C 330 350, 520 470, 760 360 S 1010 210, 1095 150" fill="none" stroke="#ffffff" strokeWidth="2.5" strokeDasharray="2 10" strokeLinecap="round" opacity="0.35" />
-              <g transform="translate(1072 118) rotate(18)" fill="none" stroke="#ffffff" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" opacity="0.55">
-                <path d="M2 26 L58 2 L34 58 L26 36 Z" fill="#ffffff" fillOpacity="0.14" />
+              <path d="M110 520 C 330 440, 540 550, 780 450 S 1020 300, 1095 240" fill="none" stroke="#7C3AED" strokeWidth="2.5" strokeDasharray="2 10" strokeLinecap="round" opacity="0.30" />
+              <g transform="translate(1072 208) rotate(18)" fill="none" stroke="#7C3AED" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" opacity="0.45">
+                <path d="M2 26 L58 2 L34 58 L26 36 Z" fill="#ffffff" fillOpacity="0.35" />
                 <path d="M26 36 L58 2" />
               </g>
               {/* chat bubbles */}
-              <g fill="#ffffff" opacity="0.13">
-                <rect x="905" y="70" width="118" height="66" rx="18" />
-                <path d="M935 136 L935 160 L962 136 Z" />
+              <g fill="#ffffff" opacity="0.55">
+                <rect x="70" y="110" width="104" height="60" rx="17" />
+                <path d="M98 170 L98 192 L124 170 Z" />
               </g>
-              <g fill="#ffffff" opacity="0.45">
-                <circle cx="938" cy="103" r="6" />
-                <circle cx="964" cy="103" r="6" />
-                <circle cx="990" cy="103" r="6" />
-              </g>
-              <g fill="#ffffff" opacity="0.09">
-                <rect x="70" y="120" width="92" height="54" rx="15" />
-                <path d="M128 174 L128 194 L106 174 Z" />
+              <g fill="#7C3AED" opacity="0.35">
+                <circle cx="100" cy="140" r="6" />
+                <circle cx="124" cy="140" r="6" />
+                <circle cx="148" cy="140" r="6" />
               </g>
               {/* envelope outline */}
-              <g transform="translate(985 405) rotate(-8)" fill="none" stroke="#ffffff" strokeWidth="3" strokeLinejoin="round" opacity="0.32">
-                <rect x="0" y="0" width="112" height="76" rx="12" fill="#ffffff" fillOpacity="0.08" />
+              <g transform="translate(60 555) rotate(-8)" fill="none" stroke="#2563EB" strokeWidth="3" strokeLinejoin="round" opacity="0.30">
+                <rect x="0" y="0" width="112" height="76" rx="12" fill="#ffffff" fillOpacity="0.30" />
                 <path d="M4 8 L56 46 L108 8" />
               </g>
-              {/* small plus / sparkle marks */}
-              <g stroke="#ffffff" strokeWidth="3" strokeLinecap="round" opacity="0.35">
-                <path d="M640 70 v22 M629 81 h22" />
-                <path d="M180 250 v18 M171 259 h18" />
-                <path d="M1130 320 v18 M1121 329 h18" />
+              <g stroke="#7C3AED" strokeWidth="3" strokeLinecap="round" opacity="0.30">
+                <path d="M640 120 v22 M629 131 h22" />
+                <path d="M1130 420 v18 M1121 429 h18" />
               </g>
             </svg>
             <div className="relative z-10">
-            <h2 className="text-2xl sm:text-4xl font-extrabold">Let&rsquo;s Build Something Together.</h2>
-            <p className="text-purple-100 mt-2 max-w-xl">Have a project, business idea or collaboration in mind? Let&rsquo;s connect.</p>
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-8">
-              <div className="flex flex-col items-start justify-center lg:py-4">
-                <div className="flex flex-wrap items-center gap-3 sm:gap-3.5">
-                  {contactLinks.map((item) => (
-                    <a key={item.label} href={item.href} aria-label={item.label} title={item.label}
-                      {...(item.external ? { target: '_blank', rel: 'noreferrer' } : {})}
-                      className="flex h-12 w-12 sm:h-[52px] sm:w-[52px] items-center justify-center rounded-full border border-white/30 bg-white/15 text-white backdrop-blur-sm transition duration-300 hover:-translate-y-1 hover:bg-white hover:text-[#7C3AED] hover:shadow-[0_14px_30px_-10px_rgba(0,0,0,0.5)] focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-[#7C3AED]">
-                      {item.icon}
-                    </a>
-                  ))}
-                </div>
-                <a href="https://techgadgetwire.com/Resume/Arsad-Ansari.pdf" target="_blank" rel="noreferrer"
-                  className="group mt-8 inline-flex items-center gap-3 rounded-full bg-white py-2.5 pl-6 pr-2.5 font-bold text-[#7C3AED] shadow-[0_16px_34px_-12px_rgba(0,0,0,0.55)] ring-1 ring-white/70 transition duration-300 hover:-translate-y-0.5 hover:bg-purple-50 hover:shadow-[0_20px_40px_-12px_rgba(0,0,0,0.6)] focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-[#7C3AED]">
-                  Download CV
-                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-[#7C3AED] to-[#A855F7] text-white shadow-md shadow-purple-300 transition duration-300 group-hover:translate-y-0.5">
-                    <svg className="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 3v12" /><path d="m6.5 10.5 5.5 5.5 5.5-5.5" /><path d="M4 20h16" /></svg>
-                  </span>
-                </a>
-              </div>
-              <form onSubmit={handleSubmit} className="bg-white rounded-[20px] p-5 sm:p-6 text-[#10132C]" noValidate>
+            <h2 className="text-2xl sm:text-4xl font-extrabold text-[#10132C]">Let&rsquo;s Build Something Together.</h2>
+            <p className="text-[#475569] mt-2 max-w-xl">Have a project, business idea or collaboration in mind? Let&rsquo;s connect.</p>
+            <div className="mt-8">
+              <form onSubmit={handleSubmit} className="bg-white rounded-[20px] p-5 sm:p-6 text-[#10132C] shadow-[0_18px_44px_-18px_rgba(37,99,235,0.35)] ring-1 ring-blue-100" noValidate>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <input type="text" name="name" placeholder="Name" required aria-label="Name" className={inputCls} />
                   <input type="email" name="email" placeholder="Email" required aria-label="Email" className={inputCls} />
@@ -165,6 +145,22 @@ const Contact = () => {
                   Send Message →
                 </button>
               </form>
+              <div className="mt-8 flex flex-wrap items-center justify-center gap-3 sm:gap-3.5">
+                {contactLinks.map((item) => (
+                  <a key={item.label} href={item.href} aria-label={item.label} title={item.label}
+                    {...(item.external ? { target: '_blank', rel: 'noreferrer' } : {})}
+                    className="flex h-12 w-12 sm:h-[52px] sm:w-[52px] items-center justify-center rounded-full border border-purple-100 bg-white text-[#7C3AED] shadow-[0_10px_24px_-10px_rgba(124,58,237,0.45)] transition duration-300 hover:-translate-y-1 hover:bg-[#7C3AED] hover:text-white hover:shadow-[0_16px_32px_-10px_rgba(124,58,237,0.6)] focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:ring-offset-2 focus:ring-offset-[#DBEAFE]">
+                    {item.icon}
+                  </a>
+                ))}
+              </div>
+              <a href="https://techgadgetwire.com/Resume/Arsad-Ansari.pdf" target="_blank" rel="noreferrer"
+                className="group mt-6 flex w-full items-center justify-center gap-3 rounded-full bg-gradient-to-r from-[#7C3AED] to-[#A855F7] px-6 py-3.5 font-bold text-white shadow-[0_18px_36px_-12px_rgba(124,58,237,0.65)] transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_22px_42px_-12px_rgba(124,58,237,0.7)] focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:ring-offset-2 focus:ring-offset-[#DBEAFE]">
+                Download CV
+                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white/20 transition duration-300 group-hover:translate-y-0.5">
+                  <svg className="h-[17px] w-[17px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 3v12" /><path d="m6.5 10.5 5.5 5.5 5.5-5.5" /><path d="M4 20h16" /></svg>
+                </span>
+              </a>
             </div>
             </div>
           </div>

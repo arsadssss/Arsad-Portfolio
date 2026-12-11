@@ -85,7 +85,7 @@ const About = () => (
             to build and operate products that solve real-world problems.
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-8">
-            <div className="rounded-2xl bg-purple-50 p-4"><p className="font-bold text-[#10132C]">B.Tech (CS)</p><p className="text-sm text-[#667085] mt-1">2016–2020 · Sanskar College of Engineering and Technology · 69.6 CGPA</p></div>
+            <div className="rounded-2xl bg-purple-50 p-4"><p className="font-bold text-[#10132C]">B.Tech (CS)</p><p className="text-sm text-[#667085] mt-1">2016–2020 · Sanskar College of Engineering and Technology</p></div>
             <div className="rounded-2xl bg-purple-50 p-4"><p className="font-bold text-[#10132C]">Sr. Secondary</p><p className="text-sm text-[#667085] mt-1">2014–2016 · DR.I.S.N.R.K.P.L.D. Kishan College, Bariyarpur, Sitamarhi</p></div>
             <div className="rounded-2xl bg-purple-50 p-4"><p className="font-bold text-[#10132C]">Matric</p><p className="text-sm text-[#667085] mt-1">2012–2014 · R. S. R. High School, Bariyarpur, Sitamarhi</p></div>
           </div>

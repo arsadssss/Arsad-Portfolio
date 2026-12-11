@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import Reveal from './Reveal';
 import ProjectsData from './Projects/ProjectsData';
 import ReactProjects from './Projects/ReactProjects';
+import AllWork from './Projects/AllWork';
 import Landing from './Projects/Landing';
 import EmailTemplate from './Projects/EmailTemplate';
 import Wordpress from './Projects/Wordpress';
@@ -43,8 +44,8 @@ const ventures = [
 ];
 
 const Projects = () => {
-  const [proVal, setProVal] = useState('EmailTemplate');
-  const renderPro = proVal === 'Landing' ? <Landing /> : proVal === 'Wordpress' ? <Wordpress /> : proVal === 'Projects' ? <ReactProjects /> : <EmailTemplate />;
+  const [proVal, setProVal] = useState('All');
+  const renderPro = proVal === 'Landing' ? <Landing /> : proVal === 'Wordpress' ? <Wordpress /> : proVal === 'Projects' ? <ReactProjects /> : proVal === 'EmailTemplate' ? <EmailTemplate /> : <AllWork />;
   return (
     <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
       <section id="projects" className="pt-16 sm:pt-20 scroll-mt-24">

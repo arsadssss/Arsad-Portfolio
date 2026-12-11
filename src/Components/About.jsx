@@ -4,7 +4,7 @@ import Reveal from './Reveal';
 const roles = [
   { dot: 'bg-[#22D3A0]', title: 'Founder — Rehanza', sub: 'D2C / E-commerce Brand', desc: 'Building and operating an e-commerce brand focused on online retail and product development — steel bottles, hand juicers and makhana on Amazon, Flipkart, Meesho and rehanza.in.' },
   { dot: 'bg-[#A855F7]', title: 'Founder — Doctoolkit', sub: 'AI Content Platform', desc: 'Building an AI-focused content platform that makes artificial intelligence easier to understand — tutorials, technology news and WordPress publishing.' },
-  { dot: 'bg-[#39A9FF]', title: 'Software Engineer', sub: 'Ex – MNC, 4 Years', desc: 'Four years of professional software experience, including front-end development at LakeB2B (Champion Group) from April 2023 and web design at Ayanshtech Pvt. Ltd. from May 2021 to April 2022.' },
+  { dot: 'bg-[#39A9FF]', title: 'Software Engineer', sub: 'Ex – MNC, 4 Years', desc: 'Four years of professional software experience, including front-end development at LakeB2B (Champion Group) from April 2023 to December 2024, WordPress integration at vSplash Techlabs, and web design at Ayanshtech Pvt. Ltd. from May 2021 to April 2022.' },
 ];
 
 const capabilities = [
@@ -41,7 +41,9 @@ const About = () => (
         <div className="mt-6 bg-white rounded-[24px] border border-purple-100 shadow-[0_16px_40px_-24px_rgba(124,58,237,0.3)] p-6">
           <h3 className="font-bold text-lg text-[#10132C]">Employment timeline</h3>
           <ul className="mt-3 space-y-2 text-sm text-[#667085] leading-relaxed">
-            <li><strong className="text-[#10132C]">Front-End Developer — LakeB2B, Champion Group</strong> · April 2023 to Present</li>
+            <li><strong className="text-[#10132C]">Online Seller / E-commerce Operations — Self-run online retail business</strong> · Mar 2025 – Present · Sourcing, listing and managing products (apparel and cosmetics) across Meesho, Amazon and Flipkart — pricing, stock, order processing, packing and customer queries.</li>
+            <li><strong className="text-[#10132C]">WordPress Integrator — vSplash Techlabs Pvt. Ltd.</strong> · Dec 2024 – Mar 2025, Remote (Hyderabad)</li>
+            <li><strong className="text-[#10132C]">Front-End Developer — LakeB2B, Champion Group</strong> · April 2023 – December 2024</li>
             <li><strong className="text-[#10132C]">Web Designer &amp; Front-End Developer — Ayanshtech Pvt. Ltd.</strong> · May 2021 to April 2022</li>
           </ul>
         </div>
@@ -83,7 +85,7 @@ const About = () => (
             to build and operate products that solve real-world problems.
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-8">
-            <div className="rounded-2xl bg-purple-50 p-4"><p className="font-bold text-[#10132C]">B.Tech (CS)</p><p className="text-sm text-[#667085] mt-1">2016–2020 · Sanskar College of Engineering and Technology</p></div>
+            <div className="rounded-2xl bg-purple-50 p-4"><p className="font-bold text-[#10132C]">B.Tech (CS)</p><p className="text-sm text-[#667085] mt-1">2016–2020 · Sanskar College of Engineering and Technology · 69.6 CGPA</p></div>
             <div className="rounded-2xl bg-purple-50 p-4"><p className="font-bold text-[#10132C]">Sr. Secondary</p><p className="text-sm text-[#667085] mt-1">2014–2016 · DR.I.S.N.R.K.P.L.D. Kishan College, Bariyarpur, Sitamarhi</p></div>
             <div className="rounded-2xl bg-purple-50 p-4"><p className="font-bold text-[#10132C]">Matric</p><p className="text-sm text-[#667085] mt-1">2012–2014 · R. S. R. High School, Bariyarpur, Sitamarhi</p></div>
           </div>

@@ -1,6 +1,11 @@
 const navItems = 
 [
     {
+    id : 0,
+    "name": "All",
+    "val": "All",
+   },
+    {
     id : 1,
     "name": "Email Templates",
     "val": "EmailTemplate",

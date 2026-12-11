@@ -9,7 +9,7 @@ import project7 from '../images/Projects/AgeCalculator.png';
 import project8 from '../images/Projects/ReactPro.png';
 import project9 from '../images/Projects/valentine.png';
 
-const items = [
+export const reactProjectItems = [
   { img: project1, alt: 'Template Showcase', title: 'Template Showcase', sub: 'React Js Project', link: 'https://beta.campaigntemplate.com/' },
   { img: project2, alt: 'Arshify', title: 'Arshify - Music Player', sub: 'Javascript Project', link: 'https://arsadssss.github.io/arshify/' },
   { img: project3, alt: 'Food', title: 'Food', sub: 'Javascript Project', link: 'https://arsadssss.github.io/food/' },
@@ -24,7 +24,7 @@ const items = [
 const card = 'lift bg-white rounded-2xl border border-purple-100 p-3 flex flex-col gap-2 w-full';
 const ReactProjects = () => (
   <div className="grid grid-cols-1 min-[360px]:grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4 lg:gap-6">
-    {items.map((it) => (
+    {reactProjectItems.map((it) => (
       <div key={it.title} className={card}>
         <a href={it.link} target="_blank" rel="noreferrer"><img src={it.img} alt={it.alt} width="200" height="210" loading="lazy" className="w-full h-[130px] min-[360px]:h-[150px] sm:h-[210px] object-cover border border-purple-100 rounded-xl" /></a>
         <h3 className="font-bold text-sm sm:text-base text-[#10132C]">{it.title}</h3>
